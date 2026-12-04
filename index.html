@@ -7679,7 +7679,7 @@ const G={
  /* shapes with some crossed out, subtraction written underneath */
  if(t==3){const n1=R(3,difficultyPick(10,15)),n2=R(1,n1-1),k=P(Object.keys(SHP)),c=CC[P(CN)],
    cs=(x)=>`<span class="sh${x?' x':''}" style="cursor:default"><svg viewBox="0 0 30 30" fill="${c}" stroke="#18243b" stroke-width="2" stroke-linejoin="round">${SHP[k]}</svg></span>`;
-  return {q:'Some shapes are crossed out. Find the answer.',area:`<div style="display:flex;flex-direction:column;align-items:center;gap:16px;width:100%"><div class="set">${cs(0).repeat(n1-n2)}${cs(1).repeat(n2)}</div>${eq(`<span class="box">${n1}</span>`,`<span class="box">${n2}</span>`)}</div>`,kind:'num',tree:1,answer:String(n1-n2),show:`${n1} − ${n2} = ${n1-n2}`}}
+  return {q:'Some shapes are crossed out. Find the answer.',area:`<div style="display:flex;flex-direction:column;align-items:center;gap:16px;width:100%"><div class="set">${cs(1).repeat(n2)}${cs(0).repeat(n1-n2)}</div>${eq(`<span class="box">${n1}</span>`,`<span class="box">${n2}</span>`)}</div>`,kind:'num',tree:1,answer:String(n1-n2),show:`${n1} − ${n2} = ${n1-n2}`}}
  /* two lines of shapes: long line (big number) and short line (small number) - find the difference */
  if(t==4){const n1=R(3,difficultyPick(10,14)),n2=R(1,n1-1),sh=S(Object.keys(SHP)),co=S(CN),
    row=(n,k,c)=>`<div class="set" style="justify-content:flex-start;min-height:0;padding:6px 8px">${shp(k,CC[c]).repeat(n)}</div>`;
