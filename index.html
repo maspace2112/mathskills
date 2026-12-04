@@ -7667,14 +7667,19 @@ const G={
  const sm=R(0,10),lg=difficultyPick(R(0,19),R(21,79)),a=Math.max(sm,lg),b=Math.min(sm,lg),r=a+b,o=[r];
  while(o.length<4){const w=r+R(-5,4);if(w>0&&!o.includes(w))o.push(w)}
  return choice('',r,o,`<div class="math-equation-display"><div class="math-equation"><span class="math-number">${a}</span><span class="math-operator">+</span><span class="math-number">${b}</span><span class="math-operator">=</span><span class="math-number">?</span></div></div>`)}},
-'subtraction':{t:'Subtraction',g:()=>{const t=R(0,3),mx=difficultyPick(10,20);
+'subtraction':{t:'Subtraction',g:()=>{const t=R(0,4),mx=difficultyPick(10,20);
  const eq=(a,b)=>`<div style="display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;width:100%">${a}<span class="op">−</span>${b}<span class="op">=</span><span class="box e" id="xgD">?</span></div>`;
  if(t==1){const d=R(1,6),n=R(d,mx);return {q:'Find the difference.',area:eq(`<span class="box">${n}</span>`,die(d)),kind:'num',tree:1,answer:String(n-d),show:`${n} − ${d} = ${n-d}`}}
  /* fingers come FIRST, then the number that is taken away */
  if(t==2){const f=R(1,10),n=R(1,f);return {q:'Find the difference.',area:eq(fing(f),`<span class="box">${n}</span>`),kind:'num',tree:1,answer:String(f-n),show:`${f} − ${n} = ${f-n}`}}
- if(t==3){const m=difficultyPick(5,9),n1=R(1,m),n2=R(1,n1),sh=S(Object.keys(SHP)),co=S(CN),
-   col=(n,k,c,i)=>`<div style="display:flex;flex-direction:column;align-items:center;gap:10px;flex:1 1 0;min-width:0;max-width:170px"><div class="set">${shp(k,CC[c]).repeat(n)}</div><span class="box e" id="xgS${i}">?</span></div>`;
-  return {q:'Write how many in each set, then the difference.',area:`<div style="display:flex;align-items:flex-end;justify-content:center;gap:6px;width:100%">${col(n1,sh[0],co[0],0)}<span class="op" style="font-size:1.8rem;margin-bottom:12px">−</span>${col(n2,sh[1],co[1],1)}<span class="op" style="font-size:1.8rem;margin-bottom:12px">=</span><span class="box e" id="xgS2">?</span></div>`,kind:'sets',n1,n2,answer:String(n1-n2),show:`${n1} − ${n2} = ${n1-n2}`}}
+ /* shapes with some crossed out, subtraction written underneath */
+ if(t==3){const n1=R(3,difficultyPick(10,15)),n2=R(1,n1-1),k=P(Object.keys(SHP)),c=CC[P(CN)],
+   cs=(x)=>`<span class="sh${x?' x':''}" style="cursor:default"><svg viewBox="0 0 30 30" fill="${c}" stroke="#18243b" stroke-width="2" stroke-linejoin="round">${SHP[k]}</svg></span>`;
+  return {q:'Some shapes are crossed out. Find the answer.',area:`<div style="display:flex;flex-direction:column;align-items:center;gap:16px;width:100%"><div class="set">${cs(0).repeat(n1-n2)}${cs(1).repeat(n2)}</div>${eq(`<span class="box">${n1}</span>`,`<span class="box">${n2}</span>`)}</div>`,kind:'num',tree:1,answer:String(n1-n2),show:`${n1} − ${n2} = ${n1-n2}`}}
+ /* two lines of shapes: long line (big number) and short line (small number) - find the difference */
+ if(t==4){const n1=R(3,difficultyPick(10,14)),n2=R(1,n1-1),sh=S(Object.keys(SHP)),co=S(CN),
+   row=(n,k,c)=>`<div class="set" style="justify-content:flex-start;min-height:0;padding:6px 8px">${shp(k,CC[c]).repeat(n)}</div>`;
+  return {q:'What is the difference between the two lines?',area:`<div style="display:flex;flex-direction:column;gap:10px;width:100%">${row(n1,sh[0],co[0])}${row(n2,sh[1],co[1])}</div>`,kind:'num',answer:String(n1-n2),show:`${n1} − ${n2} = ${n1-n2}`}}
  const b=R(0,10),a=R(b,difficultyPick(49,89)),r=a-b,o=[r];
  while(o.length<4){const w=r+R(-5,4);if(w>=0&&!o.includes(w))o.push(w)}
  return choice('',r,o,`<div class="math-equation-display"><div class="math-equation"><span class="math-number">${a}</span><span class="math-operator">−</span><span class="math-number">${b}</span><span class="math-operator">=</span><span class="math-number">?</span></div></div>`)}},
